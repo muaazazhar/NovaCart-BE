@@ -170,6 +170,7 @@ async function seedUsers(roleMap: Record<string, string>) {
       lastName: 'Admin',
       phone: '+15550000001',
       isActive: true,
+      isDemo: true, // seeded logins share published passwords: read-only
       isEmailVerified: true,
       roleId: roleMap[RoleName.SUPER_ADMIN],
       cart: { create: {} },
@@ -191,6 +192,7 @@ async function seedUsers(roleMap: Record<string, string>) {
         lastName,
         phone: `+1555${String(1000000 + i).slice(0, 7)}`,
         isActive: true,
+        isDemo: true,
         isEmailVerified: true,
         roleId: roleMap[role],
         cart: { create: {} },

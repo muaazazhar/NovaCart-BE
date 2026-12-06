@@ -2,7 +2,10 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import type { AuthenticatedUser, JwtPayload } from '../../../common/interfaces/jwt-payload.interface';
+import type {
+  AuthenticatedUser,
+  JwtPayload,
+} from '../../../common/interfaces/jwt-payload.interface';
 import { PrismaService } from '../../../prisma/prisma.service';
 
 @Injectable()
@@ -45,6 +48,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         displayName: user.role.displayName,
       },
       permissions: user.role.rolePermissions.map((rp) => rp.permission.name),
+      isDemo: user.isDemo,
     };
   }
 }

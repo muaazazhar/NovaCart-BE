@@ -100,6 +100,7 @@ model User {
   avatar          String?
   isActive        Boolean   @default(true) @map("is_active")
   isEmailVerified Boolean   @default(false) @map("is_email_verified")
+  isDemo          Boolean   @default(false) @map("is_demo") /// read-only showcase login
   lastLoginAt     DateTime? @map("last_login_at")
   createdAt       DateTime  @default(now()) @map("created_at")
   updatedAt       DateTime  @updatedAt @map("updated_at")

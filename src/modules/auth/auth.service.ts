@@ -340,7 +340,8 @@ export class AuthService {
       where: { email: normalized, deletedAt: null, isActive: true },
     });
 
-    if (user) {
+    // Demo logins are shared: never issue reset links for them.
+    if (user && !user.isDemo) {
       const rawToken = await this.createAuthToken(
         user.id,
         AuthTokenType.PASSWORD_RESET,

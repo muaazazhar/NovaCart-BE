@@ -16,4 +16,5 @@ export interface AuthenticatedUser {
     displayName: string;
   };
   permissions: string[];
+  isDemo: boolean;
 }
